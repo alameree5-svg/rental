@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: rental-backend
+    env: docker
+    plan: free
+    autoDeploy: true
+    region: frankfurt
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+    ports:
+      - port: 5000
+        protocol: tcp
